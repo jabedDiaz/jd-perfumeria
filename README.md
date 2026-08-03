@@ -1,6 +1,9 @@
 # JD Perfumería
 
-Catálogo online de decants de perfume masculinos. El cliente arma un carrito con los decants y cantidades que quiera, deja nombre + WhatsApp al finalizar, y es redirigido a un chat de WhatsApp con el dueño para conciliar el pago manualmente. Cada pedido queda guardado en Supabase como base de un futuro CRM.
+Catálogo online de decants de perfume masculinos. El cliente arma un carrito con los decants, tamaño (5ml/10ml) y cantidades que quiera, deja nombre + WhatsApp al finalizar, y es redirigido a un chat de WhatsApp con el dueño para conciliar el pago manualmente. Cada pedido queda guardado en Supabase y se gestiona desde el panel de administración en `/admin`.
+
+**Sitio en vivo:** https://jd-perfumeria.vercel.app
+**Panel de administración:** https://jd-perfumeria.vercel.app/admin
 
 ## Setup
 
@@ -26,6 +29,12 @@ Catálogo online de decants de perfume masculinos. El cliente arma un carrito co
 ## Editar el catálogo
 
 Por ahora los productos se editan directo en Supabase → **Table Editor → products**: nombre, precio, stock, y `image_url` (subiendo la foto a **Storage** y pegando la URL pública). No hace falta tocar código.
+
+## Panel de administración (`/admin`)
+
+Muestra todos los pedidos con sus ítems, permite filtrar por estado (nuevo/contactado/vendido/perdido) y cambiar el estado de cada uno. Protegido con Supabase Auth — solo entra quien tenga un usuario creado.
+
+Para crear tu acceso: Supabase → **Authentication → Users → Add user**, cargar email + contraseña, marcar **Auto Confirm User**. Entrar en `/admin/login` con esas credenciales.
 
 ## Deploy
 
