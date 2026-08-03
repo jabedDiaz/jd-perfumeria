@@ -18,7 +18,7 @@ export async function createClient() {
           );
         } catch {
           // Called from a Server Component without a mutable cookie store.
-          // Safe to ignore here: this app has no session-based auth in v1.
+          // Safe to ignore: middleware.ts refreshes the session on every request.
         }
       },
     },

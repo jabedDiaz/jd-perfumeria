@@ -36,3 +36,7 @@ export interface OrderItem {
   size_ml: DecantSize;
   quantity: number;
 }
+
+export interface OrderWithItems extends Order {
+  order_items: OrderItem[];
+}
