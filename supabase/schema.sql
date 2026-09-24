@@ -48,15 +48,30 @@ create policy "Public can insert orders" on orders
 create policy "Public can insert order_items" on order_items
   for insert with check (true);
 
+-- Panel de administración: solo usuarios autenticados leen y actualizan pedidos.
+create policy "Authenticated can read orders" on orders
+  for select to authenticated using (true);
+
+create policy "Authenticated can update orders" on orders
+  for update to authenticated using (true) with check (true);
+
+create policy "Authenticated can read order_items" on order_items
+  for select to authenticated using (true);
+
+-- Fotos de productos: crear antes el bucket público "product-images" en Storage.
+-- Las fotos se suben desde el dashboard de Supabase, así que el público solo lee.
+create policy "Public can read product images" on storage.objects
+  for select using (bucket_id = 'product-images');
+
 -- Seed: 10 decants placeholder — editá nombre y precios desde el Table Editor de Supabase.
 insert into products (name, slug, price_5ml_ars, price_10ml_ars, sort_order) values
-  ('Perfume #1', 'perfume-1', 9000, 18000, 1),
-  ('Perfume #2', 'perfume-2', 9000, 18000, 2),
-  ('Perfume #3', 'perfume-3', 9000, 18000, 3),
-  ('Perfume #4', 'perfume-4', 9000, 18000, 4),
-  ('Perfume #5', 'perfume-5', 9000, 18000, 5),
-  ('Perfume #6', 'perfume-6', 9000, 18000, 6),
-  ('Perfume #7', 'perfume-7', 9000, 18000, 7),
-  ('Perfume #8', 'perfume-8', 9000, 18000, 8),
-  ('Perfume #9', 'perfume-9', 9000, 18000, 9),
-  ('Perfume #10', 'perfume-10', 9000, 18000, 10);
+  ('Perfume #1', 'perfume-1', 9000, 17500, 1),
+  ('Perfume #2', 'perfume-2', 9000, 17500, 2),
+  ('Perfume #3', 'perfume-3', 9000, 17500, 3),
+  ('Perfume #4', 'perfume-4', 9000, 17500, 4),
+  ('Perfume #5', 'perfume-5', 9000, 17500, 5),
+  ('Perfume #6', 'perfume-6', 9000, 17500, 6),
+  ('Perfume #7', 'perfume-7', 9000, 17500, 7),
+  ('Perfume #8', 'perfume-8', 9000, 17500, 8),
+  ('Perfume #9', 'perfume-9', 9000, 17500, 9),
+  ('Perfume #10', 'perfume-10', 9000, 17500, 10);

@@ -14,7 +14,9 @@ Catálogo online de decants de perfume masculinos. El cliente arma un carrito co
 
 2. Crear un proyecto gratis en [supabase.com](https://supabase.com/dashboard) → **New Project**.
 
-3. En el proyecto nuevo, ir a **SQL Editor** y correr el contenido de [`supabase/schema.sql`](supabase/schema.sql). Esto crea las tablas `products`, `orders` y `order_items`, las políticas de acceso, y carga 9 productos placeholder para editar después.
+3. En el proyecto nuevo, ir a **SQL Editor** y correr el contenido de [`supabase/schema.sql`](supabase/schema.sql). Esto crea las tablas `products`, `orders` y `order_items`, las políticas de acceso (incluidas las del panel admin y la lectura pública del bucket `product-images`), y carga 10 productos placeholder para editar después.
+
+   > `schema.sql` es el esquema completo y actual. La carpeta [`supabase/migrations/`](supabase/migrations/) es solo el registro histórico de cambios ya aplicados a la base real: **no** hay que correrlas en un proyecto nuevo (algunas usan columnas que ya no existen, como `price_ars`).
 
 4. Copiar `.env.local.example` a `.env.local` y completar:
    - `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` → Supabase → **Project Settings → API**.
@@ -38,4 +40,6 @@ Para crear tu acceso: Supabase → **Authentication → Users → Add user**, ca
 
 ## Deploy
 
-Conectar el repo a [Vercel](https://vercel.com/new), cargar las mismas 3 variables de entorno en **Project Settings → Environment Variables**, y desplegar.
+Conectar el repo a [Vercel](https://vercel.com/new), cargar las mismas 3 variables de entorno en **Project Settings → Environment Variables**, y desplegar. Cada push a `main` despliega automáticamente.
+
+**Ojo con el plan free de Supabase:** si el proyecto pasa ~1 semana sin actividad, Supabase lo pausa y el sitio devuelve error 500 en el catálogo (el admin login sigue cargando). Se reactiva desde el dashboard de Supabase → **Restore project**; no hace falta redeployar en Vercel.
